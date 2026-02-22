@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>
+Task
+</title>
+
+<meta lang = "eng-US">
+<meta charset = "UTF-8">
+<meta name = "viewport" content = "width=device-width, initial-scale=1">
+
+
+<style>
+
+#tool {width : 100%; height : 230px; box-sizing : border-box; border : 4px solid black; padding : 20px;}
+
+#picture {margin-left : 400px; height : 330px; width : 500px;}
+
+#box {width : 150px; height : 60px; border : 3px solid blue; padding : 5px; box-sizing : border-box;
+float : left; margin-left : 20px;}
+
+p {padding : 0px; margin : 0px; text-align : center;  font-family : Spantaran;}
+
+#btn {margin-left : 20px; width : 150px; height : 40px; box-sizing : border-box; border : 3px solid blue;
+font-family : Spantaran; font-size : 15px;}
+
+#box2 {width : 150px; height : 60px; border : 3px solid blue; padding : 5px; box-sizing : border-box;}
+
+#ubtn {width : 100px; height : 40px; box-sizing : border-box; border : 1px solid black; position : relative;
+margin-left : 15px;}
+
+#photo {width : 100px; height : 40px; position : absolute; left : 0px; top : 0px; opacity : 0;}
+</style>
+
+
+<script>
+
+function w()
+{var x = document.getElementById("width").value;
+var y = document.getElementById("picture");
+y.style.width = x+"px";}
+
+function h()
+{var x = document.getElementById("height").value;
+var y = document.getElementById("picture");
+y.style.height = x+"px";}
+
+function bright()
+{var x = document.getElementById("brightness").value;
+var y = document.getElementById("picture");
+y.style.filter = "brightness("+x+"%)";}
+
+
+function con()
+{var x = document.getElementById("contrast").value;
+var y = document.getElementById("picture");
+y.style.filter = "contrast("+x+"%)";}
+
+function s()
+{var x = document.getElementById("saturate").value;
+var y = document.getElementById("picture");
+y.style.filter = "saturate("+x+"%)";}
+
+function border()
+{var x = document.getElementById("picture");
+x.style.border = "5px solid blue";}
+
+function upload()
+{var x = document.getElementById("photo").value.replace(/.*(\/|\\)/,'');
+var y = document.getElementById("picture");
+y.src = x;}
+</script>
+ 
+</head>
+<body>
+
+
+<img src = "bg-g.jpg" id = "picture"/>
+<br><br><br>
+
+<div id = "tool">
+
+
+<div id = "box">
+<p>Width</p>
+<input type = "range" name = "range" id = "width" min = "10" max = "800" oninput = "w()"/> 
+</div>
+
+
+<div id = "box">
+<p>Height</p>
+<input type = "range" name = "range" id = "height" min = "100" max = "500" oninput = "h()"/>
+</div>
+
+
+<div id = "box">
+<p>Brightness</p>
+<input type = "range" name = "range" id = "brightness" min = "0" max = "1000" oninput = "bright()"/>
+</div>
+
+
+<div id = "box">
+<p>Contrast</p>
+<input type = "range" name = "range" id = "contrast" min = "0" max = "500" oninput = "con()"/>
+</div>
+
+<div id = "box">
+<p>Saturate</p>
+<input type = "range" name = "range" id = "saturate" min = "0" max = "800" oninput = "s()"/>
+</div>
+
+<button id = "btn" onclick = "border()">Impliment Border</button>
+<br><br><br>
+
+<div id = "box2">
+<button id = "ubtn">
+Upload
+<input type = "file" accept = ".jpg" id = "photo" onchange = "upload()"/>
+</button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</body>
+</html>
